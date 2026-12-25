@@ -17,8 +17,8 @@ Modello dichiaratamente incompleto e configurabile:
   replicato il contenuto della ROM). La regola e' isolata in
   _aggiorna_overlay() per poterla cambiare quando sara' chiarita.
 
-Fatti verificati (dump di Piero, analisi firmware) e ipotesi sono distinti
-nei commenti. Il modulo non contiene scorciatoie che simulino il risultato
+Fatti verificati e ipotesi sono distinti nei commenti.
+Il modulo non contiene scorciatoie che simulino il risultato
 del boot: esegue le istruzioni reali del firmware tramite tms9900.CPU.
 """
 
