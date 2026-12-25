@@ -47,11 +47,17 @@ The loader expects separate dumps for the high and low byte parts. The
 | `Model 1 Roms/IO Processor/2267377-2.u9` | 4,096 bytes | A2 I/O ROM, low byte |
 | `Model 1 Roms/VDU/TMS4710NL.BIN` | 1,024 bytes | Character generator |
 
-Use a bootable TX5 floppy image to start BASIC. A raw FD1000 DSDD image has
-77 cylinders, two sides, 26 sectors per track and 288 bytes per sector. An
-FD800 SSSD sector image has 77 cylinders, one side, 26 sectors per track and
-128 bytes per sector. The browser file picker accepts local images without
-requiring them to be moved into the repository directory.
+Download [b430_fe.img](https://github.com/ndrpri/TI-DS990-Model1-Emulator/releases/download/v0.1.0-alpha/b430_fe.img)
+to boot TX5 3.2.0 and TI BASIC 4.3.0. This FD1000 SYS1 disk is a modified copy
+of the original system disk from Piero Andreini's collection. It retains
+the volume name `MILL` and contains the system software and utilities.
+See the [release notes](https://github.com/ndrpri/TI-DS990-Model1-Emulator/releases/tag/v0.1.0-alpha)
+for the image checksum.
+
+A raw FD1000 DSDD image has 77 cylinders, two sides, 26 sectors per track
+and 288 bytes per sector. An FD800 SSSD sector image has 77 cylinders, one
+side, 26 sectors per track and 128 bytes per sector. The browser file picker
+accepts local images from any directory.
 
 ## Start the emulator
 
@@ -67,7 +73,7 @@ The server listens on `127.0.0.1`. Open `http://127.0.0.1:9901/` in your
 browser. The `--porta 0` option chooses a free local port and prints its URL.
 Keep the terminal open while using the emulator. `Ctrl+C` shuts it down.
 
-1. Select **DS01 · Avvio** in **Unità floppy**. Pick a bootable TX5 image with
+1. Select **DS01 · Avvio** in **Unità floppy**. Pick `b430_fe.img` with
    **Scegli file**, then click **Monta file**.
 2. Click the CRT, type `D` to select Development and press Return. Enter the
    date and time at the TX5 prompt, for example `01/01/80 12:00:00`.
@@ -119,8 +125,17 @@ communications, the separate U51 PROM logic and Model 1 TPL compatibility remain
 
 GitHub Issues are welcome. Include the emulator version, host Python version,
 floppy geometry, a SHA-256 hash of your own input image and reproduction steps.
-Model 1 schematics, firsthand observations and software that can be shared
-with the necessary permissions are especially helpful.
+
+## Help preserve the DS990 Model 1
+
+Piero Andreini is looking for **TPL for the DS990 Model 1**,
+including compiler or runtime disks, program listings and manuals. Other
+unpublished Model 1 material is also welcome, especially system and diagnostic
+floppies, applications, firmware revisions, service manuals and schematics.
+
+If you have any of this material, please get in touch through
+[GitHub Issues](https://github.com/ndrpri/TI-DS990-Model1-Emulator/issues/new).
+A brief description, a disk label or a catalogue listing is enough to start.
 
 ## Credits and licensing
 
@@ -130,5 +145,6 @@ OpenAI Codex. Thanks to David Pitts for earlier guidance on the Model 1 floppy
 interface. TI documentation, MAME and FluxEngine provided behavioral references.
 
 The [MIT license](LICENSE) covers the original emulator code and documentation.
-The included Texas Instruments ROM dumps have separate provenance. Supply your
-own operating systems, applications and floppy images.
+The ROM dumps and the TX5 BASIC system disk contain Texas Instruments firmware
+and software from Piero Andreini's collection. The disk retains its Texas
+Instruments copyright notice.
