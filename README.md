@@ -5,6 +5,8 @@ preservation and research. The Model 1 uses separate TMS9900 processors for
 the main system and I/O. Both run the original firmware in this emulator, which
 provides a local browser console for the CRT, keyboard, floppy drives and printer.
 
+![Browser console running TI BASIC 4.3.0 and evaluating two arithmetic expressions](docs/console.png)
+
 ## Features
 
 - Boot TX5 and TI BASIC 4.3.0 from an FD1000 disk image. The original TX5 menu
@@ -113,7 +115,7 @@ The A3 controller uses a functional track model. Physical format and side
 signals, CRC status wiring, and exact controller timing need further hardware
 verification. The 771 boot path includes a compatibility handoff. TX5 Run Only
 and return from the Communications screen have been exercised. External serial
-communications and Model 1 TPL compatibility remain open.
+communications, the separate U51 PROM logic and Model 1 TPL compatibility remain open.
 
 GitHub Issues are welcome. Include the emulator version, host Python version,
 floppy geometry, a SHA-256 hash of your own input image and reproduction steps.
