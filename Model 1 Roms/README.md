@@ -1,9 +1,9 @@
 # DS990 Model 1 firmware dumps
 
-These images were copied from Piero Andreini's own Texas Instruments DS990
-Model 1. Piero first circulated the Model 1 dumps in 2015. The four main and
-A2 ROM images match the copies in the historical 2015 set byte for byte.
-The TMS4710NL character-generator image comes from Piero's local dump.
+These images were copied from my own Texas Instruments DS990 Model 1.
+The four main and A2 ROM images match the copies in my original 2015
+set byte for byte.
+The TMS4710NL character-generator image comes from a dump I made myself.
 
 These are Texas Instruments firmware and character-generator data. The
 repository's MIT license covers the emulator source and documentation.
