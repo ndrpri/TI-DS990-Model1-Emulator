@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS990/1</title>
+  <link rel="stylesheet" href="/console.css">
+  <script src="/console.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1>DS990/1</h1>
+    <span id="stato" role="status">Connessione…</span>
+  </header>
+  <main>
+    <section class="console" aria-label="Console TI">
+      <div class="controlli">
+        <h2>Console TI</h2>
+        <label class="spunta velocita-max" title="Spunta per eseguire alla massima velocità del computer. A casella vuota si usa la velocità calibrata sul DS990/1.">
+          <input id="velocita-max" type="checkbox"> Max Speed
+        </label>
+        <a class="button" href="/schermata.png" download>Salva PNG</a>
+        <button id="riavvia">Riavvia</button>
+      </div>
+      <div id="monitor" tabindex="0" role="group" aria-label="Tastiera e video TI" aria-describedby="aiuto-tasti">
+        <div class="crt-cornice">
+          <div class="crt-vetro">
+            <img id="video" alt="Schermata emulata del DS990/1" width="640" height="192" draggable="false">
+          </div>
+        </div>
+        <pre id="testo-video" class="visually-hidden"></pre>
+      </div>
+      <div id="tastiera" class="tastiera-ti" role="group" aria-label="Tastiera virtuale DS990/1">
+        <div class="ti-piastra">
+          <div class="ti-sinistra">
+            <div class="ti-marchio">Texas Instruments<br><span>DS990 MODEL 1</span></div>
+            <div id="tasti-sinistra" role="group" aria-label="Blocco sinistro TI">
+              <button data-tasto="erase-field">ERASE<br>FIELD</button>
+              <button data-tasto="erase-input">ERASE<br>INPUT</button>
+              <button data-tasto="paper-adv" title="Ingresso PAPER ADV della stampante termica">PAPER<br>ADV</button>
+              <button data-tasto="print">PRINT</button>
+              <button data-tasto="up" aria-label="Cursore su">↑</button>
+              <button id="ripeti" aria-pressed="false" title="Attiva o disattiva la ripetizione del prossimo tasto">REPEAT</button>
+              <button data-tasto="left" aria-label="Cursore a sinistra">←</button>
+              <button data-tasto="home">HOME</button>
+              <button data-tasto="right" aria-label="Cursore a destra">→</button>
+              <button data-tasto="insert-char">INS<br>CHAR</button>
+              <button data-tasto="down" aria-label="Cursore giù">↓</button>
+              <button data-tasto="delete-char">DEL<br>CHAR</button>
+            </div>
+          </div>
+          <div class="ti-centro">
+            <div class="ti-funzioni" role="group" aria-label="Tasti funzione TI">
+              <button data-tasto="F1">F1</button><button data-tasto="F2">F2</button>
+              <button data-tasto="F3">F3</button><button data-tasto="F4">F4</button>
+              <button data-tasto="F5">F5</button><button data-tasto="F6">F6</button>
+              <button data-tasto="F7">F7</button><button data-tasto="F8">F8</button>
+              <button data-tasto="F9">F9</button><button data-tasto="F10">F10</button>
+            </div>
+            <div class="ti-fila">
+              <button class="ti-modificatore ti-ucl" data-modificatore="ucl"
+                      aria-label="Upper Case Lock" aria-pressed="true">UPPER<br>CASE<br>LOCK</button>
+              <button data-scan="40"><span>!</span>1</button>
+              <button data-scan="48"><span>@</span>2</button>
+              <button data-scan="50"><span>#</span>3</button>
+              <button data-scan="58"><span>$</span>4</button>
+              <button data-scan="60"><span>%</span>5</button>
+              <button data-scan="68"><span>^</span>6</button>
+              <button data-scan="70"><span>&amp;</span>7</button>
+              <button data-scan="5c"><span>*</span>8</button>
+              <button data-scan="54"><span>(</span>9</button>
+              <button data-scan="4c"><span>)</span>0</button>
+              <button data-scan="44"><span>[</span>+</button>
+              <button data-scan="45"><span>]</span>-</button>
+              <button data-scan="4d"><span>=</span>_</button>
+              <button data-tasto="esc">ESC</button>
+            </div>
+            <div class="ti-fila">
+              <button class="ti-rosso ti-largo" data-tasto="enter">ENTER</button>
+              <button data-scan="41" data-lettera>Q</button>
+              <button data-scan="49" data-lettera>W</button>
+              <button data-scan="51" data-lettera>E</button>
+              <button data-scan="59" data-lettera>R</button>
+              <button data-scan="61" data-lettera>T</button>
+              <button data-scan="69" data-lettera>Y</button>
+              <button data-scan="71" data-lettera>U</button>
+              <button data-scan="64" data-lettera>I</button>
+              <button data-scan="65" data-lettera>O</button>
+              <button data-scan="75" data-lettera>P</button>
+              <button data-tasto="char">CHAR<br>↔</button>
+              <button data-tasto="field">FIELD<br>↔</button>
+              <button class="ti-rosso ti-largo" data-tasto="return">RETURN</button>
+            </div>
+            <div class="ti-fila">
+              <button class="ti-modificatore ti-largo" data-modificatore="control" aria-pressed="false">CONTROL</button>
+              <button data-scan="4a" data-lettera>A</button>
+              <button data-scan="52" data-lettera>S</button>
+              <button data-scan="5a" data-lettera>D</button>
+              <button data-scan="62" data-lettera>F</button>
+              <button data-scan="6a" data-lettera>G</button>
+              <button data-scan="72" data-lettera>H</button>
+              <button data-scan="74" data-lettera>J</button>
+              <button data-scan="67" data-lettera>K</button>
+              <button data-scan="5f" data-lettera>L</button>
+              <button data-scan="4f"><span>:</span>;</button>
+              <button data-scan="47"><span>"</span>'</button>
+              <button class="ti-rosso ti-skip" data-tasto="skip">TAB<br>SKIP</button>
+            </div>
+            <div class="ti-fila ti-inferiore">
+              <button class="ti-modificatore ti-largo" data-modificatore="shift" aria-pressed="false">SHIFT</button>
+              <button data-scan="43" data-lettera>Z</button>
+              <button data-scan="53" data-lettera>X</button>
+              <button data-scan="5b" data-lettera>C</button>
+              <button data-scan="63" data-lettera>V</button>
+              <button data-scan="6b" data-lettera>B</button>
+              <button data-scan="6c" data-lettera>N</button>
+              <button data-scan="6e" data-lettera>M</button>
+              <button data-scan="6f"><span>&lt;</span>,</button>
+              <button data-scan="66"><span>&gt;</span>.</button>
+              <button data-scan="57"><span>?</span>/</button>
+              <button class="ti-modificatore ti-largo" data-modificatore="shift" aria-pressed="false">SHIFT</button>
+            </div>
+            <button class="ti-spazio" data-scan="73" aria-label="Spazio"></button>
+          </div>
+          <div class="ti-destra">
+            <div id="spie-ti" class="ti-spie" role="img" aria-label="Spie della tastiera TI">
+              <span>IDLE</span><span>EXEC</span><span>TEST</span><span>COMM</span>
+              <span>ERR</span><span>MODE</span><span>DS01</span><span>DS02</span>
+            </div>
+            <div class="ti-numerico" role="group" aria-label="Tastierino numerico TI">
+              <button data-scan="0b" aria-label="7 del tastierino">7</button>
+              <button data-scan="13" aria-label="8 del tastierino">8</button>
+              <button data-scan="1b" aria-label="9 del tastierino">9</button>
+              <button data-scan="0a" aria-label="4 del tastierino">4</button>
+              <button data-scan="12" aria-label="5 del tastierino">5</button>
+              <button data-scan="1a" aria-label="6 del tastierino">6</button>
+              <button data-scan="09" aria-label="1 del tastierino">1</button>
+              <button data-scan="11" aria-label="2 del tastierino">2</button>
+              <button data-scan="19" aria-label="3 del tastierino">3</button>
+              <button class="ti-zero" data-scan="10" aria-label="0 del tastierino">0</button>
+              <button data-scan="18" aria-label="Punto del tastierino">.</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="aiuto-tasti">Usa la tastiera a video o quella del Mac. Invio invia RETURN. Tab invia SKIP. Maiusc+Tab esce dalla console.</p>
+    </section>
+    <aside aria-labelledby="titolo-unita">
+      <h2 id="titolo-unita">Unità floppy</h2>
+      <ul id="unita-montate"></ul>
+      <form id="montaggio">
+        <label for="unita">Unità da gestire</label>
+        <select id="unita">
+          <option value="0">DS01 · Avvio</option>
+          <option value="1">DS02</option>
+          <option value="2">DS03</option>
+          <option value="3">DS04</option>
+        </select>
+        <label for="esempio">Dischi di esempio</label>
+        <div class="riga">
+          <select id="esempio"></select>
+          <button type="button" id="monta-esempio">Monta</button>
+        </div>
+        <label for="file">File dal computer (IMG, DSK o HFE)</label>
+        <input id="file" type="file" accept=".img,.dsk,.hfe">
+        <label class="spunta"><input id="scrivibile" type="checkbox"> Consenti scrittura su una copia</label>
+        <div class="riga azioni">
+          <button type="submit" class="primario" id="monta-file" disabled>Monta file</button>
+          <button type="button" id="espelli" disabled>Espelli</button>
+          <button type="button" id="scarica" disabled>Scarica HFE</button>
+        </div>
+      </form>
+      <p id="disco-aiuto">Monta un floppy di sistema su DS01 per avviare. Se compare il menu TX5, scegli la modalità e inserisci data e ora. Al cambio disco, le scritture vengono salvate in <code>sessioni-browser</code>.</p>
+    </aside>
+    <p id="messaggio" role="status" hidden></p>
+  </main>
+  <div id="tabulato-lp01" aria-hidden="true"></div>
+</body>
+</html>

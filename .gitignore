@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.zip
+*.7z
+*.tar.gz
+*.img
+*.dsk
+*.hfe
+*.bin
+*.BIN
+*.rom
+*.ROM
+*.u[0-9]*
+*.U[0-9]*
+*.ram
+dist/
+build/
+originali/
+local/
+/Model 1 Roms/**
+!/Model 1 Roms/README.md
+!/Model 1 Roms/SHA256SUMS.txt
+!/Model 1 Roms/RAM/
+!/Model 1 Roms/RAM/2267371-1.u63
+!/Model 1 Roms/RAM/2267371-2.u64
+!/Model 1 Roms/IO Processor/
+!/Model 1 Roms/IO Processor/2267377-1.u11
+!/Model 1 Roms/IO Processor/2267377-2.u9
+!/Model 1 Roms/VDU/
+!/Model 1 Roms/VDU/TMS4710NL.BIN
+/dischi/*
+!/dischi/README.md
